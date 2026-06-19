@@ -1,0 +1,57 @@
+site_name: WaterPoint Documentation
+site_description: Documentation for WaterPoint
+site_url: http://127.0.0.1:8000/
+theme:
+  name: material
+  font:
+    text: Roboto
+    code: Roboto Mono
+#  icon:
+  logo: asset/logo.png
+  # favicon: path/to/file.png
+  features:
+    - navigation.footer
+  palette:
+    # Dark Mode
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Dark mode
+      primary: green
+      accent: deep purple
+
+    # Light Mode
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Light mode
+      primary: blue
+      accent: deep orange
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.tabbed:
+      alternate_style: true
+
+copyright: Copyright &copy; 2026 Liyuneh Gebre
+extra:
+  social:
+    # - icon: fontawesome/brands/youtube
+    #   link
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/liyuneh-gebre-b842b440/
+    - icon: fontawesome/solid/envelope
+      link: mailto:liyunehgebre@gmail.com
