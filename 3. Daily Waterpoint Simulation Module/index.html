@@ -1,0 +1,975 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for WaterPoint">
+      
+      
+      
+        <link rel="canonical" href="http://127.0.0.1:8000/3.%20Daily%20Waterpoint%20Simulation%20Module/">
+      
+      
+        <link rel="prev" href="../2.%20Data%20Preparation/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>3. Daily Waterpoint Simulation Module - WaterPoint Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#class-and-and-methods" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="WaterPoint Documentation" class="md-header__button md-logo" aria-label="WaterPoint Documentation" data-md-component="logo">
+      
+  <img src="../asset/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            WaterPoint Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3. Daily Waterpoint Simulation Module
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="deep-purple"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="deep-orange"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="WaterPoint Documentation" class="md-nav__button md-logo" aria-label="WaterPoint Documentation" data-md-component="logo">
+      
+  <img src="../asset/logo.png" alt="logo">
+
+    </a>
+    WaterPoint Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome to Waterpoint Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.%20Configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.%20Data%20Preparation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Data Preparation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Daily Waterpoint Simulation Module
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Daily Waterpoint Simulation Module
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#class-and-and-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class and and Methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-wp_run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Wp_run
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 Wp_run">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-snippets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Snippets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-run_model_wp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 run_model_wp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2 run_model_wp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-snippets_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Snippets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-format_output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 format_output
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3 format_output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-snippets_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Snippets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-upload_to_platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 upload_to_platform
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameters_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-snippets_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Snippets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#class-and-and-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class and and Methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-wp_run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Wp_run
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 Wp_run">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-snippets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Snippets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-run_model_wp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 run_model_wp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2 run_model_wp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-snippets_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Snippets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-format_output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 format_output
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3 format_output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-snippets_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Snippets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-upload_to_platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 upload_to_platform
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameters_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-snippets_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Snippets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>3. Daily Waterpoint Simulation Module</h1>
+
+<h2 id="class-and-and-methods">Class and and Methods</h2>
+<h2 id="31-wp_run">3.1 Wp_run</h2>
+<p><code>class Wp_run()</code> is the core processing component of the simulation. It integrates various pre-processed inputs including location parameters(watershed area &amp; waterpoint coordinate), zonal evapotranspiration data, rainfall at the waterpoint, watershed-level zonal rainfall, and static site calibration parameters to perform daily waterpoint modeling for each waterpoint.  </p>
+<h3 id="code-snippets">Code Snippets</h3>
+<div class="language-py highlight"><span class="filename">WP_updated.py</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="hll"><span class="k">class</span><span class="w"> </span><span class="nc">Wp_run</span><span class="p">:</span> <span class="c1">#we need object or none for the class /implmentation</span>
+</span></span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="hll">
+</span></span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="hll">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">loc_params_df</span><span class="p">,</span> <span class="n">clet_et_map</span><span class="p">,</span><span class="n">rfe_watershed_df</span><span class="p">,</span><span class="n">rfe_waterpoint_df</span><span class="p">,</span><span class="n">final_Depth</span><span class="p">,</span><span class="n">headers</span><span class="p">,</span><span class="n">url</span><span class="p">,</span><span class="n">logger</span><span class="p">):</span>
+</span></span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="hll"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span></span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="hll"><span class="sd">        Args: class init with the arguments or parameters  defiend above in the class </span>
+</span></span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="sd">        &quot;&quot;&quot;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="c1"># Set index for faster lookup if processing multiple UIDs</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span> <span class="o">=</span> <span class="n">logger</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">headers</span> <span class="o">=</span> <span class="n">headers</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">url</span> <span class="o">=</span> <span class="n">url</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">loc_params</span> <span class="o">=</span> <span class="n">loc_params_df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;uid&#39;</span><span class="p">)</span> <span class="c1">#access theparameters by filtering with uid(waterpoin_ID)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">clet_et_map</span> <span class="o">=</span> <span class="n">clet_et_map</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">rfe_watershed_df</span> <span class="o">=</span> <span class="n">rfe_watershed_df</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">rfe_waterpoint_df</span> <span class="o">=</span> <span class="n">rfe_waterpoint_df</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">final_Depth</span> <span class="o">=</span> <span class="n">final_Depth</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">seapage</span> <span class="o">=</span> <span class="mf">0.002</span> 
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="c1">#the two static methods can be outside the class  </span>
+</span></code></pre></div>
+<h3 id="parameters">Parameters</h3>
+<ul>
+<li><code>loc_params_df</code> - pandas.DataFrame<br />
+Location-specific model parameters (water_depth, Alpha and Water_use) the result of the calibration.</li>
+<li><code>clet_et_map</code> : Dictionary mapping <br />
+Evapotranspiration (ET) data, pre-processed for CLET.</li>
+<li><code>rfe_watershed_df</code> : pandas.DataFrame <br />
+Final processed RFE (rainfall estimate) data for the watershed.  </li>
+<li><code>rfe_waterpoint_df</code> : pandas.DataFrame<br />
+Waterpoints corresponding RFE data.  </li>
+<li><code>final_Depth</code> : pandas.DataFrame<br />
+Static parameters, including initial water depths or similar metrics.  </li>
+<li><code>headers</code> : dict<br />
+HTTP headers required for API communication (e.g., authentication).  </li>
+<li><code>url</code> : str<br />
+The URL for the platform API endpoint.  </li>
+<li><code>logger</code> : logging.Logger<br />
+A logger instance for tracking execution status and errors.<br />
+used the exisitng logging file from USGS with some modification</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Function lists</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ul>
+<li><code>run_model_wp</code>  </li>
+<li><code>format_output</code>  </li>
+<li><code>upload_to_platform</code>.       </li>
+</ul>
+</div>
+</div>
+</div>
+<h2 id="32-run_model_wp">3.2  <code>run_model_wp</code></h2>
+<p>Executes the daily WaterPoint water balance simulation.This function iterates through<br />
+each waterpoint and, for all available dates, calculates the daily water depth (depth(m))<br />
+using a water balance equation. The core calculation is iterative, deriving the current<br />
+day's depth from the previous day's depth and accounting for daily inputs and outputs.<br />
+- The function handles static functions, which include:</p>
+<ul>
+<li>
+<p><strong>Dry Season (Jan, Feb, Jun, Jul, Aug, Dec):</strong> Applies the <code>Water_Use</code> parameter during these months.  </p>
+</li>
+<li>
+<p><strong>Depth Bounds:</strong> A static function that constrains the depth between 0 and the maximum waterpoint depth.  </p>
+</li>
+<li>
+<p><strong>Scaled Depth:</strong> A static function that calculates water depth as a percentage (0–100) for each waterpoint.  </p>
+<ul>
+<li>The depth is normalized against the maximum depth observed within each <code>location_id</code>.  </li>
+<li>The result is stored in a new column named <code>scaled_depth</code> in the final DataFrame.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="code-snippets_1">Code Snippets</h3>
+<p><div class="language-py highlight"><span class="filename">run_model_wp</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="hll"><span class="k">def</span><span class="w"> </span><span class="nf">run_model_wp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span></span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="hll">    <span class="n">rfe_df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rfe_watershed_df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s1">&#39;date&#39;</span><span class="p">)</span>
+</span></span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="hll">    <span class="n">rfe_df_copy</span><span class="o">=</span><span class="n">rfe_df</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+</span></span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="hll">    <span class="n">rfe_df_copy</span><span class="p">[</span><span class="s1">&#39;depth(m)&#39;</span><span class="p">]</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+</span></span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="hll">    <span class="n">df_list</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="hll">    <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;=========================================================================&quot;</span><span class="p">)</span>
+</span></span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="hll">    <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Running the model with the dates currently available for each waterpoint.&quot;</span><span class="p">)</span>
+</span></span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="hll">    <span class="k">for</span> <span class="n">wp_uid</span> <span class="ow">in</span> <span class="n">rfe_df_copy</span><span class="o">.</span><span class="n">uid</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
+</span></span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>            <span class="c1"># rfe_df = rfe_df.sort_values(by=[&#39;uid&#39;, &#39;date&#39;])</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;processing the daily water level for waterpoint uid </span><span class="si">{</span><span class="n">wp_uid</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>            <span class="n">loc_params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">loc_params</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">wp_uid</span><span class="p">]</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>            <span class="n">wsh_area</span> <span class="o">=</span> <span class="n">loc_params</span><span class="p">[</span><span class="s1">&#39;wshed_m2&#39;</span><span class="p">]</span> <span class="c1">#watershade area in sq m </span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>            <span class="n">wp_area</span> <span class="o">=</span> <span class="n">loc_params</span><span class="p">[</span><span class="s1">&#39;wp_m2&#39;</span><span class="p">]</span> <span class="c1">#waterpoint area in sq m </span>
+</span></code></pre></div>
+Parameters  </p>
+<p>self: <code>Wp_run</code><br />
+    The instance containing pre-processed <code>self.rfe_waterpoint_df</code><br />
+    and zonal <a href="1.Configuration.md"><code>self.rfe_watershed_df</code></a>, <a href="![Alt text](images/geom_data.png)"><code>self.loc_params</code></a>and ET data (<code>self.clet_et_map</code>).<br />
+Returns--&gt; pandas.DataFrame or None   </p>
+<div class="language-text highlight"><pre><span></span><code>A DataFrame containing the daily simulation results for all processed  
+waterpoints and which will be formated on the `format_output`.
+</code></pre></div>
+<h2 id="33-format_output">3.3 <code>format_output</code></h2>
+<p>Formats the results for platform upload.<br />
+This method first calls <code>self.run_model_wp()</code> to get the raw simulation results.<br />
+If successful, it performs the unit convesion for evap and Rain values from meters to millimeters.<br />
+Formats the data section and column alignmet to prepare the data for the API. Then merges with historical and save to the hard disk.  </p>
+<hr />
+<p>Parameters
+df : pandas.DataFrames </p>
+<div class="language-text highlight"><pre><span></span><code>all the init function parmeters are called and thier result dataframe is used here.
+</code></pre></div>
+<p>Returns--&gt; pandas.DataFrame or None   </p>
+<div class="language-text highlight"><pre><span></span><code>A DataFrame containing the final, formatted simulation results ready for 
+upload, filtered by the posting lag period, or None if the model run failed
+</code></pre></div>
+<h3 id="code-snippets_2">Code Snippets</h3>
+<div class="language-py highlight"><span class="filename">format_output</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="hll"><span class="k">def</span><span class="w"> </span><span class="nf">format_output</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span></span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="hll">    <span class="n">simulated_result_df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_model_wp</span><span class="p">()</span>
+</span></span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="hll">    <span class="k">if</span> <span class="n">simulated_result_df</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span></span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="hll">        <span class="c1"># Convert the scaled evaporation and rainfall values back to millimeters (mm)</span>
+</span></span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="hll">        <span class="n">simulated_result_df</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">simulated_result_df</span><span class="o">.</span><span class="n">date</span><span class="p">)</span>
+</span></span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="n">simulated_result_df</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">simulated_result_df</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">date</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="n">date_lists</span> <span class="o">=</span> <span class="n">simulated_result_df</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">]</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="n">simulated_result_df</span> <span class="o">=</span><span class="n">simulated_result_df</span><span class="p">[[</span><span class="s1">&#39;date&#39;</span><span class="p">,</span><span class="s1">&#39;uid&#39;</span><span class="p">,</span> <span class="s1">&#39;Rain(m)&#39;</span><span class="p">,</span>  <span class="s1">&#39;depth(m)&#39;</span><span class="p">,</span> <span class="s1">&#39;evap(m)&#39;</span><span class="p">]]</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="c1">#convert the evap and rainfall from m to mm </span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;converte evap and rainfall to mm to post to the platform &quot;</span><span class="p">)</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="n">simulated_result_df</span><span class="p">[</span><span class="s1">&#39;evap(m)&#39;</span><span class="p">]</span><span class="o">=</span><span class="n">simulated_result_df</span><span class="p">[</span><span class="s1">&#39;evap(m)&#39;</span><span class="p">]</span><span class="o">*</span><span class="n">mm_conv_factor</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="n">simulated_result_df</span><span class="p">[</span><span class="s1">&#39;Rain(m)&#39;</span><span class="p">]</span><span class="o">=</span><span class="n">simulated_result_df</span><span class="p">[</span><span class="s1">&#39;Rain(m)&#39;</span><span class="p">]</span><span class="o">*</span><span class="n">mm_conv_factor</span>
+</span></code></pre></div>
+<h3 id="34-upload_to_platform">3.4 <code>upload_to_platform</code></h3>
+<p>This function use to upload the daily waterpoint results to the platform's web API.
+This function serializes the input DataFrame to JSON, checks for a successful 
+connection with the platform's web server, and then uploads the data. 
+The API endpoint directly integrates with the platform database for 
+immediate access via the platform monitoring section.
+The upload time is dependent on the data volume; the function will block 
+until a success message is returned from the server.</p>
+<hr />
+<h2 id="parameters_1">Parameters</h2>
+<p>df : pandas.DataFrame</p>
+<div class="language-text highlight"><pre><span></span><code>The DataFrame containing the daily waterpoint results to be uploaded.
+</code></pre></div>
+<p>Returns--&gt; bool  </p>
+<div class="language-text highlight"><pre><span></span><code>True if the upload was successful and the server returned a success 
+status, False otherwise (e.g., connection error, server failure).
+</code></pre></div>
+<p>Raises--&gt;ConnectionError  </p>
+<div class="language-text highlight"><pre><span></span><code>If the web server is unreachable or the initial connection check fails.
+</code></pre></div>
+<h3 id="code-snippets_3">Code Snippets</h3>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">upload_to_platform</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">df_import</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">format_output</span><span class="p">()</span>  
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">df_import</span><span class="o">.</span><span class="n">tail</span><span class="p">())</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">json_data</span> <span class="o">=</span> <span class="n">df_import</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="n">orient</span><span class="o">=</span><span class="s1">&#39;records&#39;</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">)</span>
+</span></code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../2.%20Data%20Preparation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 2. Data Preparation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                2. Data Preparation
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Liyuneh Gebre
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/in/liyuneh-gebre-b842b440/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:liyunehgebre@gmail.com" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
